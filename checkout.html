@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Sanabel Bakery</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: move to header.php later -->
+  <header id="site-header">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="44" height="44">
+      Sanabel Bakery
+    </a>
+    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
+    <nav id="main-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="my-orders.html">My Orders</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="login-link">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Checkout</h1>
+    <form id="checkout-form" class="form" method="post">
+      <p>Order total: <strong id="checkout-total">0.00 JOD</strong></p>
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" data-error="Please enter your name (at least 3 letters)." required minlength="3" autocomplete="name">
+      <p class="error" role="alert"></p>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" data-error="Phone must be 10 digits and start with 07." required pattern="07[0-9]{8}" placeholder="07XXXXXXXX" autocomplete="tel">
+      <p class="error" role="alert"></p>
+
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" data-error="Please enter your full address (at least 5 letters)." required minlength="5" autocomplete="street-address">
+      <p class="error" role="alert"></p>
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="4"></textarea>
+      <p class="error" role="alert"></p>
+
+      <button class="button" type="submit">Place order</button>
+    </form>
+
+    <section id="order-done" class="hidden">
+      <h2>Thank you! Your order was placed.</h2>
+      <p>Your order number is <strong id="order-number"></strong></p>
+      <a class="button" href="my-orders.html">See my orders</a>
+    </section>
+  </main>
+
+  <!-- Footer: move to footer.php later -->
+  <footer id="site-footer">
+    <div>
+      <h2>Sanabel Bakery</h2>
+      <p>Fresh bread, cakes and pastries every day.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Main Street, Amman, Jordan</p>
+      <p><a href="tel:0700000000">0700000000</a></p>
+      <p><a href="mailto:info@sanabel.example">info@sanabel.example</a></p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <p>Saturday - Thursday: 7:00 - 21:00</p>
+      <p>Friday: 14:00 - 21:00</p>
+    </div>
+  </footer>
+
+  <!-- Small message, for example "Added to cart" -->
+  <div id="message" role="status"></div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

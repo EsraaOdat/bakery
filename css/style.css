@@ -1,0 +1,421 @@
+/* style.css - the only stylesheet of the site
+   1. Colors and basics   2. Header   3. Footer   4. Buttons
+   5. Home   6. Product cards   7. Product details
+   8. Forms   9. Tables   10. Messages   11. Mobile */
+
+/* ---------- 1. Colors and basics ---------- */
+:root {
+  --berry: #8f1d3f;
+  --berry-dark: #6d1430;
+  --gold: #f3b63f;
+  --text: #2c2024;
+  --gray: #66575c;
+  --line: #e2d8db;
+  --light: #f8f4f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: white;
+}
+
+main {
+  max-width: 1100px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 34px;
+}
+
+a {
+  color: var(--berry);
+}
+
+img {
+  max-width: 100%;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- 2. Header ---------- */
+#site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+#main-nav {
+  display: flex;
+  gap: 4px;
+}
+
+#main-nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+#main-nav a:hover {
+  background: var(--light);
+}
+
+/* The link of the page we are on */
+#main-nav a[aria-current] {
+  color: var(--berry);
+  font-weight: bold;
+}
+
+#menu-button {
+  display: none; /* only on mobile */
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+/* ---------- 3. Footer ---------- */
+#site-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 80px;
+  padding: 32px 20px;
+  background: var(--text);
+  color: white;
+}
+
+#site-footer h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+#site-footer p {
+  margin: 0;
+}
+
+#site-footer a {
+  color: var(--gold);
+}
+
+/* ---------- 4. Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--berry);
+  border-radius: 6px;
+  background: var(--berry);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: var(--berry-dark);
+}
+
+.button.light {
+  background: white;
+  color: var(--berry);
+}
+
+.button.light:hover {
+  background: var(--light);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  background: var(--line);
+  color: var(--gray);
+  cursor: not-allowed;
+}
+
+/* ---------- 5. Home ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.hero h1 {
+  font-size: 46px;
+}
+
+.hero p {
+  margin-bottom: 24px;
+  font-size: 18px;
+}
+
+.hero img {
+  border-radius: 12px;
+}
+
+/* ---------- 6. Product cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  padding-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(44, 32, 36, 0.15);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card h3, .card .price, .card .button {
+  margin: 12px 16px 0;
+}
+
+.card h3 {
+  font-size: 18px;
+}
+
+.card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.price {
+  color: var(--berry);
+  font-weight: bold;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.filters div {
+  width: 260px;
+}
+
+/* ---------- 7. Product details ---------- */
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.product img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.product .price {
+  font-size: 24px;
+}
+
+.product input {
+  width: 90px;
+}
+
+.in-stock {
+  color: #1f7040;
+}
+
+.out-of-stock {
+  color: #b3261e;
+}
+
+/* ---------- 8. Forms ---------- */
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #94858a;
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+.form {
+  max-width: 460px;
+}
+
+.form select {
+  margin-bottom: 24px;
+}
+
+/* Red border and red text for wrong fields */
+.wrong {
+  border-color: #b3261e;
+}
+
+.error {
+  min-height: 20px;
+  margin: 2px 0 6px;
+  color: #b3261e;
+  font-size: 14px;
+}
+
+.note {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.two-columns h2 {
+  margin-top: 0;
+}
+
+/* ---------- 9. Tables ---------- */
+.table-box {
+  margin: 20px 0;
+  overflow-x: auto; /* the table scrolls on small screens */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: var(--light);
+}
+
+td img {
+  display: block;
+  border-radius: 6px;
+}
+
+td .button {
+  padding: 6px 12px;
+}
+
+.cart-quantity {
+  width: 80px;
+}
+
+.order-status {
+  min-width: 130px;
+}
+
+.total {
+  font-size: 20px;
+}
+
+/* ---------- 10. Messages ---------- */
+#message {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 320px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: var(--text);
+  color: white;
+}
+
+/* ---------- 11. Mobile ---------- */
+@media (max-width: 800px) {
+  #menu-button {
+    display: block;
+  }
+
+  #main-nav {
+    display: none; /* opened by the Menu button */
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  #main-nav a {
+    display: block;
+  }
+
+  .hero, .product, .two-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters div {
+    width: 100%;
+  }
+}

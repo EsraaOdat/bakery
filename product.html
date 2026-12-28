@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Sanabel Bakery</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: move to header.php later -->
+  <header id="site-header">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="44" height="44">
+      Sanabel Bakery
+    </a>
+    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
+    <nav id="main-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="my-orders.html">My Orders</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="login-link">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- The first product is written here. shop.js changes it using the id in the URL. -->
+    <article class="product" id="product-details">
+      <img id="product-image" src="images/braided-bread.jpg" alt="Braided Bread">
+      <div>
+        <h1 id="product-name">Braided Bread</h1>
+        <p class="price" id="product-price">1.75 JOD</p>
+        <p id="product-description">Soft white bread, braided by hand and baked until golden.</p>
+        <p id="product-stock" class="in-stock">In stock (12 available)</p>
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" value="1" min="1" max="12">
+        <button class="button" id="add-button" type="button">Add to Cart</button>
+        <p><a href="products.html">Back to products</a></p>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer: move to footer.php later -->
+  <footer id="site-footer">
+    <div>
+      <h2>Sanabel Bakery</h2>
+      <p>Fresh bread, cakes and pastries every day.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Main Street, Amman, Jordan</p>
+      <p><a href="tel:0700000000">0700000000</a></p>
+      <p><a href="mailto:info@sanabel.example">info@sanabel.example</a></p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <p>Saturday - Thursday: 7:00 - 21:00</p>
+      <p>Friday: 14:00 - 21:00</p>
+    </div>
+  </footer>
+
+  <!-- Small message, for example "Added to cart" -->
+  <div id="message" role="status"></div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

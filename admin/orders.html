@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Orders | Sanabel Bakery</title>
+  <link rel="icon" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header: move to header.php later -->
+  <header id="site-header">
+    <a class="logo" href="products.html">
+      <img src="../images/logo.svg" alt="" width="44" height="44">
+      Sanabel Admin
+    </a>
+    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
+    <nav id="main-nav">
+      <a href="products.html">Products</a>
+      <a href="orders.html" aria-current="page">Orders</a>
+      <a href="messages.html">Messages</a>
+      <a href="../index.html">View Shop</a>
+      <a href="#" class="logout-link">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Orders</h1>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Phone</th><th>Address</th><th>Date</th><th>Total</th><th>Status</th></tr>
+        </thead>
+        <tbody id="admin-orders"></tbody>
+      </table>
+    </div>
+    <p id="no-admin-orders" class="hidden">There are no orders yet.</p>
+  </main>
+
+  <!-- Footer: move to footer.php later -->
+  <footer id="site-footer">
+    <p>Sanabel Bakery - Admin area</p>
+  </footer>
+
+  <!-- Small message, for example "Added to cart" -->
+  <div id="message" role="status"></div>
+
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

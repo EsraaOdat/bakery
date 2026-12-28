@@ -1,0 +1,42 @@
+Product photos: Open Images Dataset (photos from Flickr), licensed CC BY 2.0.
+The photos were cropped and resized.
+
+braided-bread.jpg - "Swedish Braided Bread Riverside Park Mother's Day May 09, 20101-8" by Steven Depolo
+  https://www.flickr.com/photos/stevendepolo/4600252430
+  https://creativecommons.org/licenses/by/2.0/
+seeded-rolls.jpg - "Seeded Granary Rolls" by muffinn
+  https://www.flickr.com/photos/mwf2005/9678847867
+  https://creativecommons.org/licenses/by/2.0/
+sesame-bagel.jpg - "sesame bagels" by F_A
+  https://www.flickr.com/photos/seelensturm/4256743631
+  https://creativecommons.org/licenses/by/2.0/
+soft-pretzel.jpg - "Pretzels (Vegan Baking = Awesome!)" by Mercury Jane
+  https://www.flickr.com/photos/photokat/4935265412
+  https://creativecommons.org/licenses/by/2.0/
+strawberry-cake.jpg - "今年は手作りクリスマスケーキ" by ajari
+  https://www.flickr.com/photos/ajari/11495178375/
+  https://creativecommons.org/licenses/by/2.0/
+red-velvet-cupcake.jpg - "ما كنت جائعاً" by Ali from Riyadh : )
+  https://www.flickr.com/photos/rainsong/8249498486
+  https://creativecommons.org/licenses/by/2.0/
+blueberry-muffin.jpg - "Blueberry muffins for breakfast" by Steven Jackson
+  https://www.flickr.com/photos/jackson3/3733049190
+  https://creativecommons.org/licenses/by/2.0/
+pecan-pie.jpg - "Pecan Pie Squircle" by Scott Robinson
+  https://www.flickr.com/photos/clearlyambiguous/67488832
+  https://creativecommons.org/licenses/by/2.0/
+butter-croissant.jpg - "The croissants of AFNOR" by Alex Brown
+  https://www.flickr.com/photos/alexbrn/4161994329
+  https://creativecommons.org/licenses/by/2.0/
+raspberry-tart.jpg - "Raspberry tarts" by Ruth Hartnup
+  https://www.flickr.com/photos/ruthanddave/6994028151
+  https://creativecommons.org/licenses/by/2.0/
+crinkle-cookie.jpg - "Chocolate crinkle cookies" by Ruth Hartnup
+  https://www.flickr.com/photos/ruthanddave/6522799209
+  https://creativecommons.org/licenses/by/2.0/
+chocolate-chip-cookie.jpg - "Cookies!" by KitAy
+  https://www.flickr.com/photos/kitpfish/1399230886
+  https://creativecommons.org/licenses/by/2.0/
+hero.jpg - "Bread and buns" by TNS Sofres
+  https://www.flickr.com/photos/124561666@N02/14396922334
+  https://creativecommons.org/licenses/by/2.0/
