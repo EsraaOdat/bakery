@@ -1,39 +1,50 @@
 <?php
 include "includes/db.php";
 
+// The customer must login first
+if (!isset($_SESSION["user_id"])) {
+  header("Location: login.php");
+  exit;
+}
+
+// Get only the orders of this customer, newest first
+$query = $db->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC");
+$query->execute([$_SESSION["user_id"]]);
+$orders = $query->fetchAll();
+
 $title = "My Orders";
 include "includes/header.php";
 ?>
 
     <h1>My orders</h1>
 
-    <div class="table-box">
-      <table>
-        <tr>
-          <th>Order number</th>
-          <th>Date</th>
-          <th>Total</th>
-          <th>Status</th>
-        </tr>
-        <tr>
-          <td>1003</td>
-          <td>28/12/2026</td>
-          <td>19.10 JOD</td>
-          <td>Pending</td>
-        </tr>
-        <tr>
-          <td>1002</td>
-          <td>15/12/2026</td>
-          <td>8.50 JOD</td>
-          <td>Confirmed</td>
-        </tr>
-        <tr>
-          <td>1001</td>
-          <td>02/12/2026</td>
-          <td>5.25 JOD</td>
-          <td>Delivered</td>
-        </tr>
-      </table>
-    </div>
+    <?php if (isset($_GET["new"])) { ?>
+      <p>Thank you! Your order number is <strong><?php echo (int) $_GET["new"]; ?></strong>.</p>
+    <?php } ?>
+
+    <?php if (count($orders) == 0) { ?>
+      <p>You have no orders yet.</p>
+    <?php } else { ?>
+
+      <div class="table-box">
+        <table>
+          <tr>
+            <th>Order number</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+          <?php foreach ($orders as $order) { ?>
+            <tr>
+              <td><?php echo $order["id"]; ?></td>
+              <td><?php echo $order["order_date"]; ?></td>
+              <td><?php echo $order["total"]; ?> JOD</td>
+              <td><?php echo htmlspecialchars($order["status"]); ?></td>
+            </tr>
+          <?php } ?>
+        </table>
+      </div>
+
+    <?php } ?>
 
 <?php include "includes/footer.php"; ?>

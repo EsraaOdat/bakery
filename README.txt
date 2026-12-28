@@ -26,7 +26,8 @@ Login with the admin account. Other users cannot open these pages.
 
 FILES
 *.php           storefront pages
-includes/       shared parts: header, footer, product card, database connection, admin check
+includes/       shared parts: header, footer, product card, database connection,
+                admin check, cart items
 admin/          admin pages: products, orders, messages
 css/style.css   all the styles (one file)
 database.sql    database tables and sample data
@@ -34,7 +35,7 @@ images/         photos (sources are in images/credits.txt)
 
 NOTES
 - Finished with PHP: Home, Products (search and category), Product Details,
-  Register, Login and Logout.
-- Still static examples: cart, checkout, my orders, contact and the admin tables.
+  Register, Login, Logout, Cart, Checkout and My Orders.
+- Still static examples: contact and the admin tables.
 - The pages need Apache. They do not work by double-clicking the file.
 - AI help: the first version of the pages, PHP and database.sql was written with Claude Code.

@@ -25,9 +25,11 @@ include "includes/header.php";
 
           <?php if ($product["stock"] > 0) { ?>
             <p>In stock: <?php echo $product["stock"]; ?></p>
-            <form action="cart.php">
+            <form action="cart.php" method="post">
+              <input type="hidden" name="action" value="add">
+              <input type="hidden" name="id" value="<?php echo $product["id"]; ?>">
               <label for="quantity">Quantity</label>
-              <input type="number" id="quantity" value="1">
+              <input type="number" id="quantity" name="quantity" value="1">
               <br>
               <button class="button" type="submit">Add to Cart</button>
             </form>

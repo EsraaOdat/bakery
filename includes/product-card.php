@@ -7,7 +7,12 @@
   <p class="price"><?php echo $product["price"]; ?> JOD</p>
 
   <?php if ($product["stock"] > 0) { ?>
-    <a class="button" href="cart.php">Add to Cart</a>
+    <form action="cart.php" method="post">
+      <input type="hidden" name="action" value="add">
+      <input type="hidden" name="id" value="<?php echo $product["id"]; ?>">
+      <input type="hidden" name="quantity" value="1">
+      <button class="button" type="submit">Add to Cart</button>
+    </form>
   <?php } else { ?>
     <p>Out of stock</p>
   <?php } ?>
