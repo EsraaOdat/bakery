@@ -1,5 +1,5 @@
 MiniShop - Sanabel Bakery
-Static pages (HTML5 and CSS3) and the database file
+HTML5, CSS3, PHP and MySQL (work in progress)
 
 TEAM MEMBERS (fill this in)
 1. Name:              ID:
@@ -8,16 +8,16 @@ TEAM MEMBERS (fill this in)
 
 HOW TO RUN ON XAMPP
 1. Copy the project folder into C:\xampp\htdocs and name it "minishop".
-2. Open XAMPP and start Apache.
-3. Open http://localhost/minishop/ in the browser.
+2. Open XAMPP and start Apache and MySQL.
+3. Import the database (see below).
+4. Open http://localhost/minishop/ in the browser.
 
 HOW TO IMPORT THE DATABASE
-1. Start MySQL in XAMPP.
-2. Open http://localhost/phpmyadmin
-3. Click "Import", choose database.sql, then click the import button.
-4. To import it again, delete the "minishop" database first.
+1. Open http://localhost/phpmyadmin
+2. Click "Import", choose database.sql, then click the import button.
+3. To import it again, delete the "minishop" database first.
 
-LOGIN FOR TESTING (will work after PHP is added)
+LOGIN FOR TESTING (will work when the login page is finished)
 Admin:    admin@sanabel.example / admin123
 Customer: sara@example.com / customer123
 
@@ -25,15 +25,15 @@ ADMIN PAGES
 Open the "Admin area" link in the footer. There is no login yet.
 
 FILES
-*.html          storefront pages
+*.php           storefront pages
+includes/       shared parts: header, footer, product card, database connection
 admin/          admin pages: products, orders, messages
 css/style.css   all the styles (one file)
 database.sql    database tables and sample data
 images/         photos (sources are in images/credits.txt)
 
 NOTES
-- The products, cart, orders and messages are examples written in the HTML.
-- There is no JavaScript, form validation or PHP yet.
-- The pages are not connected to the database yet. This needs PHP.
-- The inputs need a "name" attribute when PHP is added.
-- AI help: the first version of the pages and database.sql was written with Claude Code.
+- Finished with PHP: Home, Products (search and category) and Product Details.
+- Still static examples: cart, login, register, checkout, my orders, contact and admin.
+- The pages need Apache. They do not work by double-clicking the file.
+- AI help: the first version of the pages, PHP and database.sql was written with Claude Code.
