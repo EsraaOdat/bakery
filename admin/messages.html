@@ -9,46 +9,52 @@
 </head>
 <body>
 
-  <!-- Header: move to header.php later -->
+  <!-- Header -->
   <header id="site-header">
     <a class="logo" href="products.html">
       <img src="../images/logo.svg" alt="" width="44" height="44">
       Sanabel Admin
     </a>
-    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
     <nav id="main-nav">
       <a href="products.html">Products</a>
       <a href="orders.html">Orders</a>
-      <a href="messages.html" aria-current="page">Messages</a>
-      <a href="../index.html">View Shop</a>
-      <a href="#" class="logout-link">Logout</a>
+      <a href="messages.html" class="active">Messages</a>
+      <a href="../index.html">Logout</a>
     </nav>
   </header>
 
+  <!-- Page content -->
   <main>
     <h1>Messages</h1>
+
     <div class="table-box">
       <table>
-        <thead>
-          <tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>
-        </thead>
-        <tbody id="admin-messages"></tbody>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Date</th>
+        </tr>
+        <tr>
+          <td>Sara Ali</td>
+          <td>sara@example.com</td>
+          <td>Can I order a birthday cake for Friday?</td>
+          <td>27/12/2026</td>
+        </tr>
+        <tr>
+          <td>Omar Hasan</td>
+          <td>omar@example.com</td>
+          <td>Do you make bread without sugar?</td>
+          <td>20/12/2026</td>
+        </tr>
       </table>
     </div>
-    <p id="no-admin-messages" class="hidden">There are no messages yet.</p>
   </main>
 
-  <!-- Footer: move to footer.php later -->
+  <!-- Footer -->
   <footer id="site-footer">
     <p>Sanabel Bakery - Admin area</p>
   </footer>
 
-  <!-- Small message, for example "Added to cart" -->
-  <div id="message" role="status"></div>
-
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/data.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/admin.js"></script>
 </body>
 </html>

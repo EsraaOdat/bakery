@@ -9,46 +9,66 @@
 </head>
 <body>
 
-  <!-- Header: move to header.php later -->
+  <!-- Header -->
   <header id="site-header">
     <a class="logo" href="products.html">
       <img src="../images/logo.svg" alt="" width="44" height="44">
       Sanabel Admin
     </a>
-    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
     <nav id="main-nav">
       <a href="products.html">Products</a>
-      <a href="orders.html" aria-current="page">Orders</a>
+      <a href="orders.html" class="active">Orders</a>
       <a href="messages.html">Messages</a>
-      <a href="../index.html">View Shop</a>
-      <a href="#" class="logout-link">Logout</a>
+      <a href="../index.html">Logout</a>
     </nav>
   </header>
 
+  <!-- Page content -->
   <main>
     <h1>Orders</h1>
+
     <div class="table-box">
       <table>
-        <thead>
-          <tr><th>Order</th><th>Customer</th><th>Phone</th><th>Address</th><th>Date</th><th>Total</th><th>Status</th></tr>
-        </thead>
-        <tbody id="admin-orders"></tbody>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>1003</td>
+          <td>Sara Ali</td>
+          <td>0790000001</td>
+          <td>28/12/2026</td>
+          <td>19.10 JOD</td>
+          <td><select aria-label="Status of order 1003"><option selected>Pending</option><option>Confirmed</option><option>Delivered</option><option>Cancelled</option></select></td>
+        </tr>
+        <tr>
+          <td>1002</td>
+          <td>Omar Hasan</td>
+          <td>0790000002</td>
+          <td>15/12/2026</td>
+          <td>8.50 JOD</td>
+          <td><select aria-label="Status of order 1002"><option>Pending</option><option selected>Confirmed</option><option>Delivered</option><option>Cancelled</option></select></td>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>Lina Saleh</td>
+          <td>0790000003</td>
+          <td>02/12/2026</td>
+          <td>5.25 JOD</td>
+          <td><select aria-label="Status of order 1001"><option>Pending</option><option>Confirmed</option><option selected>Delivered</option><option>Cancelled</option></select></td>
+        </tr>
       </table>
     </div>
-    <p id="no-admin-orders" class="hidden">There are no orders yet.</p>
   </main>
 
-  <!-- Footer: move to footer.php later -->
+  <!-- Footer -->
   <footer id="site-footer">
     <p>Sanabel Bakery - Admin area</p>
   </footer>
 
-  <!-- Small message, for example "Added to cart" -->
-  <div id="message" role="status"></div>
-
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/data.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/admin.js"></script>
 </body>
 </html>

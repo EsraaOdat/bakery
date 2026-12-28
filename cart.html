@@ -9,56 +9,75 @@
 </head>
 <body>
 
-  <!-- Header: move to header.php later -->
+  <!-- Header -->
   <header id="site-header">
     <a class="logo" href="index.html">
       <img src="images/logo.svg" alt="" width="44" height="44">
       Sanabel Bakery
     </a>
-    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
     <nav id="main-nav">
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
       <a href="contact.html">Contact Us</a>
       <a href="my-orders.html">My Orders</a>
-      <a href="cart.html" aria-current="page">Cart (<span id="cart-count">0</span>)</a>
-      <a href="login.html" id="login-link">Login</a>
+      <a href="cart.html" class="active">Cart</a>
+      <a href="login.html">Login</a>
     </nav>
   </header>
 
+  <!-- Page content -->
   <main>
     <h1>Your cart</h1>
 
-    <section id="cart-section" class="hidden">
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Remove</th></tr>
-          </thead>
-          <tbody id="cart-rows"></tbody>
-        </table>
-      </div>
-      <p class="total">Total: <strong id="cart-total">0.00 JOD</strong></p>
-      <a class="button" href="checkout.html">Go to checkout</a>
-    </section>
+    <div class="table-box">
+      <table>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Remove</th>
+        </tr>
+        <tr>
+          <td>Strawberry Cream Cake</td>
+          <td>12.00 JOD</td>
+          <td><input type="number" value="1" aria-label="Quantity of Strawberry Cream Cake"></td>
+          <td>12.00 JOD</td>
+          <td><a href="cart.html">Remove</a></td>
+        </tr>
+        <tr>
+          <td>Butter Croissant</td>
+          <td>0.90 JOD</td>
+          <td><input type="number" value="4" aria-label="Quantity of Butter Croissant"></td>
+          <td>3.60 JOD</td>
+          <td><a href="cart.html">Remove</a></td>
+        </tr>
+        <tr>
+          <td>Braided Bread</td>
+          <td>1.75 JOD</td>
+          <td><input type="number" value="2" aria-label="Quantity of Braided Bread"></td>
+          <td>3.50 JOD</td>
+          <td><a href="cart.html">Remove</a></td>
+        </tr>
+      </table>
+    </div>
 
-    <section id="empty-cart">
-      <p>Your cart is empty.</p>
-      <a class="button" href="products.html">Shop products</a>
-    </section>
+    <p class="total">Total: <strong>19.10 JOD</strong></p>
+    <a class="button" href="checkout.html">Go to checkout</a>
   </main>
 
-  <!-- Footer: move to footer.php later -->
+  <!-- Footer -->
   <footer id="site-footer">
     <div>
       <h2>Sanabel Bakery</h2>
       <p>Fresh bread, cakes and pastries every day.</p>
+      <p><a href="admin/products.html">Admin area</a></p>
     </div>
     <div>
       <h2>Contact</h2>
       <p>Main Street, Amman, Jordan</p>
-      <p><a href="tel:0700000000">0700000000</a></p>
-      <p><a href="mailto:info@sanabel.example">info@sanabel.example</a></p>
+      <p>0700000000</p>
+      <p>info@sanabel.example</p>
     </div>
     <div>
       <h2>Opening hours</h2>
@@ -67,12 +86,5 @@
     </div>
   </footer>
 
-  <!-- Small message, for example "Added to cart" -->
-  <div id="message" role="status"></div>
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/cart.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* style.css - the only stylesheet of the site
    1. Colors and basics   2. Header   3. Footer   4. Buttons
    5. Home   6. Product cards   7. Product details
-   8. Forms   9. Tables   10. Messages   11. Mobile */
+   8. Forms   9. Tables   10. Mobile */
 
 /* ---------- 1. Colors and basics ---------- */
 :root {
@@ -9,7 +9,6 @@
   --berry-dark: #6d1430;
   --gold: #f3b63f;
   --text: #2c2024;
-  --gray: #66575c;
   --line: #e2d8db;
   --light: #f8f4f5;
 }
@@ -56,10 +55,6 @@ select:focus-visible, textarea:focus-visible {
   outline-offset: 2px;
 }
 
-.hidden {
-  display: none;
-}
-
 /* ---------- 2. Header ---------- */
 #site-header {
   display: flex;
@@ -82,6 +77,7 @@ select:focus-visible, textarea:focus-visible {
 
 #main-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -98,19 +94,9 @@ select:focus-visible, textarea:focus-visible {
 }
 
 /* The link of the page we are on */
-#main-nav a[aria-current] {
+#main-nav a.active {
   color: var(--berry);
   font-weight: bold;
-}
-
-#menu-button {
-  display: none; /* only on mobile */
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: white;
-  color: var(--text);
-  font: inherit;
 }
 
 /* ---------- 3. Footer ---------- */
@@ -153,22 +139,6 @@ select:focus-visible, textarea:focus-visible {
 
 .button:hover {
   background: var(--berry-dark);
-}
-
-.button.light {
-  background: white;
-  color: var(--berry);
-}
-
-.button.light:hover {
-  background: var(--light);
-}
-
-.button:disabled {
-  border-color: var(--line);
-  background: var(--line);
-  color: var(--gray);
-  cursor: not-allowed;
 }
 
 /* ---------- 5. Home ---------- */
@@ -220,7 +190,7 @@ select:focus-visible, textarea:focus-visible {
   object-fit: cover;
 }
 
-.card h3, .card .price, .card .button {
+.card h3, .card p, .card .button {
   margin: 12px 16px 0;
 }
 
@@ -228,24 +198,25 @@ select:focus-visible, textarea:focus-visible {
   font-size: 18px;
 }
 
-.card h3 a {
-  color: var(--text);
-  text-decoration: none;
-}
-
 .price {
   color: var(--berry);
   font-weight: bold;
 }
 
-.filters {
+.search {
   display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.filters div {
+.search input {
   width: 260px;
+  margin: 0;
+}
+
+.categories a {
+  margin-right: 16px;
 }
 
 /* ---------- 7. Product details ---------- */
@@ -268,6 +239,10 @@ select:focus-visible, textarea:focus-visible {
   width: 90px;
 }
 
+.product .button {
+  display: block;
+}
+
 .in-stock {
   color: #1f7040;
 }
@@ -285,6 +260,7 @@ label {
 
 input, select, textarea {
   width: 100%;
+  margin-bottom: 16px;
   padding: 10px;
   border: 1px solid #94858a;
   border-radius: 6px;
@@ -295,30 +271,6 @@ input, select, textarea {
 
 .form {
   max-width: 460px;
-}
-
-.form select {
-  margin-bottom: 24px;
-}
-
-/* Red border and red text for wrong fields */
-.wrong {
-  border-color: #b3261e;
-}
-
-.error {
-  min-height: 20px;
-  margin: 2px 0 6px;
-  color: #b3261e;
-  font-size: 14px;
-}
-
-.note {
-  padding: 10px 14px;
-  border-radius: 6px;
-  background: var(--light);
-  color: var(--gray);
-  font-size: 14px;
 }
 
 .two-columns {
@@ -357,51 +309,26 @@ td img {
   border-radius: 6px;
 }
 
-td .button {
-  padding: 6px 12px;
-}
-
-.cart-quantity {
+td input {
   width: 80px;
+  margin: 0;
 }
 
-.order-status {
-  min-width: 130px;
+td select {
+  width: 130px;
+  margin: 0;
+}
+
+td a {
+  margin-right: 8px;
 }
 
 .total {
   font-size: 20px;
 }
 
-/* ---------- 10. Messages ---------- */
-#message {
-  display: none;
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  max-width: 320px;
-  padding: 14px 20px;
-  border-radius: 8px;
-  background: var(--text);
-  color: white;
-}
-
-/* ---------- 11. Mobile ---------- */
+/* ---------- 10. Mobile ---------- */
 @media (max-width: 800px) {
-  #menu-button {
-    display: block;
-  }
-
-  #main-nav {
-    display: none; /* opened by the Menu button */
-    width: 100%;
-    margin-top: 12px;
-  }
-
-  #main-nav a {
-    display: block;
-  }
-
   .hero, .product, .two-columns {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -409,13 +336,5 @@ td .button {
 
   .hero h1 {
     font-size: 34px;
-  }
-
-  .filters {
-    flex-direction: column;
-  }
-
-  .filters div {
-    width: 100%;
   }
 }

@@ -9,62 +9,58 @@
 </head>
 <body>
 
-  <!-- Header: move to header.php later -->
+  <!-- Header -->
   <header id="site-header">
     <a class="logo" href="index.html">
       <img src="images/logo.svg" alt="" width="44" height="44">
       Sanabel Bakery
     </a>
-    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
     <nav id="main-nav">
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
       <a href="contact.html">Contact Us</a>
       <a href="my-orders.html">My Orders</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-      <a href="login.html" id="login-link">Login</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
     </nav>
   </header>
 
+  <!-- Page content -->
   <main>
     <h1>Create an account</h1>
-    <form id="register-form" class="form" method="post">
+    <form class="form" action="login.html">
       <label for="name">Full name</label>
-      <input type="text" id="name" name="name" data-error="Please enter your name (at least 3 letters)." required minlength="3" autocomplete="name">
-      <p class="error" role="alert"></p>
+      <input type="text" id="name">
 
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" data-error="Please enter a valid email, like name@example.com." required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="email">
-      <p class="error" role="alert"></p>
+      <input type="email" id="email">
 
       <label for="phone">Phone</label>
-      <input type="tel" id="phone" name="phone" data-error="Phone must be 10 digits and start with 07." required pattern="07[0-9]{8}" placeholder="07XXXXXXXX" autocomplete="tel">
-      <p class="error" role="alert"></p>
+      <input type="tel" id="phone" placeholder="07XXXXXXXX">
 
       <label for="password">Password</label>
-      <input type="password" id="password" name="password" data-error="Password must be at least 8 characters." required minlength="8" autocomplete="new-password">
-      <p class="error" role="alert"></p>
+      <input type="password" id="password">
 
       <label for="confirm-password">Confirm password</label>
-      <input type="password" id="confirm-password" name="confirm-password" data-error="The two passwords must match." required autocomplete="new-password">
-      <p class="error" role="alert"></p>
+      <input type="password" id="confirm-password">
 
       <button class="button" type="submit">Register</button>
       <p>Already have an account? <a href="login.html">Login</a></p>
     </form>
   </main>
 
-  <!-- Footer: move to footer.php later -->
+  <!-- Footer -->
   <footer id="site-footer">
     <div>
       <h2>Sanabel Bakery</h2>
       <p>Fresh bread, cakes and pastries every day.</p>
+      <p><a href="admin/products.html">Admin area</a></p>
     </div>
     <div>
       <h2>Contact</h2>
       <p>Main Street, Amman, Jordan</p>
-      <p><a href="tel:0700000000">0700000000</a></p>
-      <p><a href="mailto:info@sanabel.example">info@sanabel.example</a></p>
+      <p>0700000000</p>
+      <p>info@sanabel.example</p>
     </div>
     <div>
       <h2>Opening hours</h2>
@@ -73,12 +69,5 @@
     </div>
   </footer>
 
-  <!-- Small message, for example "Added to cart" -->
-  <div id="message" role="status"></div>
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/forms.js"></script>
 </body>
 </html>

@@ -9,23 +9,23 @@
 </head>
 <body>
 
-  <!-- Header: move to header.php later -->
+  <!-- Header -->
   <header id="site-header">
     <a class="logo" href="index.html">
       <img src="images/logo.svg" alt="" width="44" height="44">
       Sanabel Bakery
     </a>
-    <button id="menu-button" type="button" aria-expanded="false">Menu</button>
     <nav id="main-nav">
-      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html" class="active">Home</a>
       <a href="products.html">Products</a>
       <a href="contact.html">Contact Us</a>
       <a href="my-orders.html">My Orders</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-      <a href="login.html" id="login-link">Login</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
     </nav>
   </header>
 
+  <!-- Page content -->
   <main>
     <section class="hero">
       <div>
@@ -39,45 +39,46 @@
     <section>
       <h2>Featured products</h2>
       <div class="cards">
-      <article class="card" data-category="pastries">
-        <a href="product.html?id=9"><img src="images/butter-croissant.jpg" alt="Butter Croissant"></a>
-        <h3><a href="product.html?id=9">Butter Croissant</a></h3>
-        <p class="price">0.90 JOD</p>
-        <button class="button add-to-cart" type="button" data-id="9">Add to Cart</button>
-      </article>
-      <article class="card" data-category="cakes">
-        <a href="product.html?id=5"><img src="images/strawberry-cake.jpg" alt="Strawberry Cream Cake"></a>
-        <h3><a href="product.html?id=5">Strawberry Cream Cake</a></h3>
-        <p class="price">12.00 JOD</p>
-        <button class="button add-to-cart" type="button" data-id="5">Add to Cart</button>
-      </article>
-      <article class="card" data-category="bread">
-        <a href="product.html?id=1"><img src="images/braided-bread.jpg" alt="Braided Bread"></a>
-        <h3><a href="product.html?id=1">Braided Bread</a></h3>
-        <p class="price">1.75 JOD</p>
-        <button class="button add-to-cart" type="button" data-id="1">Add to Cart</button>
-      </article>
-      <article class="card" data-category="pastries">
-        <a href="product.html?id=10"><img src="images/raspberry-tart.jpg" alt="Raspberry Tart"></a>
-        <h3><a href="product.html?id=10">Raspberry Tart</a></h3>
-        <p class="price">2.25 JOD</p>
-        <button class="button add-to-cart" type="button" data-id="10">Add to Cart</button>
-      </article>
+        <article class="card">
+          <a href="product.html"><img src="images/butter-croissant.jpg" alt="Butter Croissant"></a>
+          <h3>Butter Croissant</h3>
+          <p class="price">0.90 JOD</p>
+          <a class="button" href="cart.html">Add to Cart</a>
+        </article>
+        <article class="card">
+          <a href="product.html"><img src="images/strawberry-cake.jpg" alt="Strawberry Cream Cake"></a>
+          <h3>Strawberry Cream Cake</h3>
+          <p class="price">12.00 JOD</p>
+          <a class="button" href="cart.html">Add to Cart</a>
+        </article>
+        <article class="card">
+          <a href="product.html"><img src="images/braided-bread.jpg" alt="Braided Bread"></a>
+          <h3>Braided Bread</h3>
+          <p class="price">1.75 JOD</p>
+          <a class="button" href="cart.html">Add to Cart</a>
+        </article>
+        <article class="card">
+          <a href="product.html"><img src="images/raspberry-tart.jpg" alt="Raspberry Tart"></a>
+          <h3>Raspberry Tart</h3>
+          <p class="price">2.25 JOD</p>
+          <a class="button" href="cart.html">Add to Cart</a>
+        </article>
       </div>
     </section>
   </main>
 
-  <!-- Footer: move to footer.php later -->
+  <!-- Footer -->
   <footer id="site-footer">
     <div>
       <h2>Sanabel Bakery</h2>
       <p>Fresh bread, cakes and pastries every day.</p>
+      <p><a href="admin/products.html">Admin area</a></p>
     </div>
     <div>
       <h2>Contact</h2>
       <p>Main Street, Amman, Jordan</p>
-      <p><a href="tel:0700000000">0700000000</a></p>
-      <p><a href="mailto:info@sanabel.example">info@sanabel.example</a></p>
+      <p>0700000000</p>
+      <p>info@sanabel.example</p>
     </div>
     <div>
       <h2>Opening hours</h2>
@@ -86,12 +87,5 @@
     </div>
   </footer>
 
-  <!-- Small message, for example "Added to cart" -->
-  <div id="message" role="status"></div>
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/shop.js"></script>
 </body>
 </html>
