@@ -1,4 +1,6 @@
 <?php
+include "includes/db.php";
+
 $title = "Cart";
 include "includes/header.php";
 ?>

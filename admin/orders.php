@@ -1,3 +1,7 @@
+<?php
+include "../includes/db.php";
+include "../includes/admin-check.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,10 +17,10 @@
     <img src="../images/logo.svg" alt="Logo" width="50">
     <span class="logo">Sanabel Admin</span>
     <nav>
-      <a href="products.html">Products</a>
-      <a href="orders.html">Orders</a>
-      <a href="messages.html">Messages</a>
-      <a href="../index.php">Logout</a>
+      <a href="products.php">Products</a>
+      <a href="orders.php">Orders</a>
+      <a href="messages.php">Messages</a>
+      <a href="../logout.php">Logout</a>
     </nav>
   </header>
 

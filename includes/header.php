@@ -18,7 +18,11 @@
       <a href="contact.php">Contact Us</a>
       <a href="my-orders.php">My Orders</a>
       <a href="cart.php">Cart</a>
-      <a href="login.php">Login</a>
+      <?php if (isset($_SESSION["user_id"])) { ?>
+        <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION["name"]); ?>)</a>
+      <?php } else { ?>
+        <a href="login.php">Login</a>
+      <?php } ?>
     </nav>
   </header>
 

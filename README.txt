@@ -17,23 +17,24 @@ HOW TO IMPORT THE DATABASE
 2. Click "Import", choose database.sql, then click the import button.
 3. To import it again, delete the "minishop" database first.
 
-LOGIN FOR TESTING (will work when the login page is finished)
+LOGIN FOR TESTING
 Admin:    admin@sanabel.example / admin123
 Customer: sara@example.com / customer123
 
 ADMIN PAGES
-Open the "Admin area" link in the footer. There is no login yet.
+Login with the admin account. Other users cannot open these pages.
 
 FILES
 *.php           storefront pages
-includes/       shared parts: header, footer, product card, database connection
+includes/       shared parts: header, footer, product card, database connection, admin check
 admin/          admin pages: products, orders, messages
 css/style.css   all the styles (one file)
 database.sql    database tables and sample data
 images/         photos (sources are in images/credits.txt)
 
 NOTES
-- Finished with PHP: Home, Products (search and category) and Product Details.
-- Still static examples: cart, login, register, checkout, my orders, contact and admin.
+- Finished with PHP: Home, Products (search and category), Product Details,
+  Register, Login and Logout.
+- Still static examples: cart, checkout, my orders, contact and the admin tables.
 - The pages need Apache. They do not work by double-clicking the file.
 - AI help: the first version of the pages, PHP and database.sql was written with Claude Code.

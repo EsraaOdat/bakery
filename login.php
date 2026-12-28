@@ -1,15 +1,50 @@
 <?php
+include "includes/db.php";
+
+$error = "";
+$email = "";
+
+// This part works only after clicking the Login button
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $email = trim($_POST["email"]);
+  $password = $_POST["password"];
+
+  // Find the user by email
+  $query = $db->prepare("SELECT * FROM users WHERE email = ?");
+  $query->execute([$email]);
+  $user = $query->fetch();
+
+  if ($user && password_verify($password, $user["password"])) {
+    // Correct: save the user in the session
+    session_regenerate_id(true); // new session id, for security
+    $_SESSION["user_id"] = $user["id"];
+    $_SESSION["name"] = $user["name"];
+    $_SESSION["role"] = $user["role"];
+
+    if ($user["role"] == "admin") {
+      header("Location: admin/products.php");
+    } else {
+      header("Location: index.php");
+    }
+    exit;
+  } else {
+    $error = "Wrong email or password.";
+  }
+}
+
 $title = "Login";
 include "includes/header.php";
 ?>
 
     <h1>Login</h1>
-    <form action="index.php">
+    <p class="error"><?php echo $error; ?></p>
+
+    <form action="login.php" method="post">
       <label for="email">Email</label>
-      <input type="email" id="email">
+      <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>">
 
       <label for="password">Password</label>
-      <input type="password" id="password">
+      <input type="password" id="password" name="password">
 
       <br>
       <button class="button" type="submit">Login</button>
