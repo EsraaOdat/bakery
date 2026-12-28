@@ -1,4 +1,5 @@
 <?php
+// CREATE: save a new message
 include "includes/db.php";
 
 $error = "";
@@ -6,18 +7,24 @@ $name = "";
 $email = "";
 $message = "";
 
-// This part works only after clicking the Send message button
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  // 1. Read the form
   $name = trim($_POST["name"]);
   $email = trim($_POST["email"]);
   $message = trim($_POST["message"]);
 
+  // 2. Check the form
   if ($name == "" || $email == "" || $message == "") {
     $error = "Please fill in all the fields.";
-  } else {
-    $query = $db->prepare("INSERT INTO messages (name, email, message, message_date) VALUES (?, ?, ?, CURDATE())");
+  }
+
+  // 3. Save in the database
+  if ($error == "") {
+    $sql = "INSERT INTO messages (name, email, message, message_date) VALUES (?, ?, ?, CURDATE())";
+    $query = $db->prepare($sql);
     $query->execute([$name, $email, $message]);
 
+    // 4. Show the thank you message
     header("Location: contact.php?sent=1");
     exit;
   }

@@ -1,4 +1,5 @@
 <?php
+// CREATE: save a new order
 include "includes/db.php";
 
 // The customer must login first
@@ -18,7 +19,8 @@ if (count($items) == 0) {
 $error = "";
 
 // Get the customer's name and phone, to fill the form
-$query = $db->prepare("SELECT * FROM users WHERE id = ?");
+$sql = "SELECT * FROM users WHERE id = ?";
+$query = $db->prepare($sql);
 $query->execute([$_SESSION["user_id"]]);
 $user = $query->fetch();
 
@@ -27,13 +29,14 @@ $phone = $user["phone"];
 $address = "";
 $notes = "";
 
-// This part works only after clicking the Place order button
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  // 1. Read the form
   $name = trim($_POST["name"]);
   $phone = trim($_POST["phone"]);
   $address = trim($_POST["address"]);
   $notes = trim($_POST["notes"]);
 
+  // 2. Check the form
   if ($name == "" || $phone == "" || $address == "") {
     $error = "Please fill in your name, phone and address.";
   }
@@ -46,28 +49,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   }
 
   if ($error == "") {
-    // Save everything together, or nothing if there is a problem
+    // 3. Save in the database: everything together, or nothing if there is a problem
     $db->beginTransaction();
 
-    // 1. Save the order
-    $query = $db->prepare("INSERT INTO orders (user_id, name, phone, address, notes, total, status, order_date) VALUES (?, ?, ?, ?, ?, ?, 'Pending', CURDATE())");
+    // Save the order
+    $sql = "INSERT INTO orders (user_id, name, phone, address, notes, total, status, order_date) VALUES (?, ?, ?, ?, ?, ?, 'Pending', CURDATE())";
+    $query = $db->prepare($sql);
     $query->execute([$_SESSION["user_id"], $name, $phone, $address, $notes, $total]);
     $order_id = $db->lastInsertId();
 
     foreach ($items as $item) {
-      // 2. Save every product in the order
-      $query = $db->prepare("INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)");
+      // Save every product in the order
+      $sql = "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)";
+      $query = $db->prepare($sql);
       $query->execute([$order_id, $item["id"], $item["quantity"], $item["price"]]);
 
-      // 3. Make the stock smaller
-      $query = $db->prepare("UPDATE products SET stock = stock - ? WHERE id = ?");
+      // Make the stock smaller
+      $sql = "UPDATE products SET stock = stock - ? WHERE id = ?";
+      $query = $db->prepare($sql);
       $query->execute([$item["quantity"], $item["id"]]);
     }
 
     $db->commit();
 
     // 4. Empty the cart and show the order number
-    unset($_SESSION["cart"]);
+    $_SESSION["cart"] = [];
     header("Location: my-orders.php?new=" . $order_id);
     exit;
   }

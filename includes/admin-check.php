@@ -1,8 +1,6 @@
 <?php
 // Only the admin can open the admin pages
-$role = $_SESSION["role"] ?? "";
-
-if ($role != "admin") {
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
   header("Location: ../login.php");
   exit;
 }

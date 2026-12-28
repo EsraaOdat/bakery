@@ -1,21 +1,24 @@
 <?php
+// READ: find the user and check the password
 include "includes/db.php";
 
 $error = "";
 $email = "";
 
-// This part works only after clicking the Login button
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  // 1. Read the form
   $email = trim($_POST["email"]);
   $password = $_POST["password"];
 
-  // Find the user by email
-  $query = $db->prepare("SELECT * FROM users WHERE email = ?");
+  // 2. Find the user by email
+  $sql = "SELECT * FROM users WHERE email = ?";
+  $query = $db->prepare($sql);
   $query->execute([$email]);
   $user = $query->fetch();
 
+  // 3. Check the password
   if ($user && password_verify($password, $user["password"])) {
-    // Correct: save the user in the session
+    // 4. Correct: save the user in the session
     session_regenerate_id(true); // new session id, for security
     $_SESSION["user_id"] = $user["id"];
     $_SESSION["name"] = $user["name"];

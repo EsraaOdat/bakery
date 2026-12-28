@@ -17,7 +17,7 @@
       <a href="products.php">Products</a>
       <a href="contact.php">Contact Us</a>
       <a href="my-orders.php">My Orders</a>
-      <a href="cart.php">Cart (<?php echo array_sum($_SESSION["cart"] ?? []); ?>)</a>
+      <a href="cart.php">Cart (<?php echo array_sum($_SESSION["cart"]); ?>)</a>
       <?php if (isset($_SESSION["user_id"])) { ?>
         <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION["name"]); ?>)</a>
       <?php } else { ?>

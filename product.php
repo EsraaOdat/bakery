@@ -1,10 +1,17 @@
 <?php
+// READ: show one product
 include "includes/db.php";
 
 // Read the product id from the URL. Example: product.php?id=5
-$id = $_GET["id"] ?? 0;
+// No id in the URL: go back to the list
+if (!isset($_GET["id"])) {
+  header("Location: products.php");
+  exit;
+}
+$id = $_GET["id"];
 
-$query = $db->prepare("SELECT * FROM products WHERE id = ?");
+$sql = "SELECT * FROM products WHERE id = ?";
+$query = $db->prepare($sql);
 $query->execute([$id]);
 $product = $query->fetch(); // false if there is no product with this id
 
@@ -25,11 +32,10 @@ include "includes/header.php";
 
           <?php if ($product["stock"] > 0) { ?>
             <p>In stock: <?php echo $product["stock"]; ?></p>
-            <form action="cart.php" method="post">
-              <input type="hidden" name="action" value="add">
+            <form action="cart-add.php" method="post">
               <input type="hidden" name="id" value="<?php echo $product["id"]; ?>">
               <label for="quantity">Quantity</label>
-              <input type="number" id="quantity" name="quantity" value="1">
+              <input type="number" id="quantity" name="quantity" min="1" value="1">
               <br>
               <button class="button" type="submit">Add to Cart</button>
             </form>

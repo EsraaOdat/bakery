@@ -1,38 +1,6 @@
 <?php
+// READ: show the cart
 include "includes/db.php";
-
-// This part works after clicking Add to Cart, Update or Remove
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $action = $_POST["action"];
-  $id = (int) $_POST["id"];
-  $quantity = (int) ($_POST["quantity"] ?? 0);
-
-  // How many pieces do we have?
-  $query = $db->prepare("SELECT stock FROM products WHERE id = ?");
-  $query->execute([$id]);
-  $product = $query->fetch();
-  $stock = $product ? $product["stock"] : 0;
-
-  if ($action == "add") {
-    // Add to the quantity that is already in the cart
-    $quantity = $quantity + ($_SESSION["cart"][$id] ?? 0);
-  }
-
-  // The quantity cannot be more than the stock
-  if ($quantity > $stock) {
-    $quantity = $stock;
-  }
-
-  if ($action == "remove" || $quantity < 1) {
-    unset($_SESSION["cart"][$id]);
-  } else {
-    $_SESSION["cart"][$id] = $quantity;
-  }
-
-  // Open the cart again, so refreshing the page does not add twice
-  header("Location: cart.php");
-  exit;
-}
 
 include "includes/cart-items.php";
 
@@ -54,26 +22,24 @@ include "includes/header.php";
             <th>Price</th>
             <th>Quantity</th>
             <th>Subtotal</th>
-            <th>Remove</th>
+            <th>Delete</th>
           </tr>
           <?php foreach ($items as $item) { ?>
             <tr>
               <td><?php echo htmlspecialchars($item["name"]); ?></td>
               <td><?php echo $item["price"]; ?> JOD</td>
               <td>
-                <form action="cart.php" method="post">
-                  <input type="hidden" name="action" value="update">
+                <form action="cart-edit.php" method="post">
                   <input type="hidden" name="id" value="<?php echo $item["id"]; ?>">
-                  <input type="number" name="quantity" value="<?php echo $item["quantity"]; ?>">
-                  <button class="button" type="submit">Update</button>
+                  <input type="number" name="quantity" min="1" value="<?php echo $item["quantity"]; ?>">
+                  <button class="button" type="submit">Save</button>
                 </form>
               </td>
               <td><?php echo number_format($item["subtotal"], 2); ?> JOD</td>
               <td>
-                <form action="cart.php" method="post">
-                  <input type="hidden" name="action" value="remove">
+                <form action="cart-delete.php" method="post">
                   <input type="hidden" name="id" value="<?php echo $item["id"]; ?>">
-                  <button class="button" type="submit">Remove</button>
+                  <button class="button" type="submit">Delete</button>
                 </form>
               </td>
             </tr>

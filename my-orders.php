@@ -1,4 +1,5 @@
 <?php
+// READ: show the customer's orders
 include "includes/db.php";
 
 // The customer must login first
@@ -8,7 +9,8 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 // Get only the orders of this customer, newest first
-$query = $db->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC");
+$sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC";
+$query = $db->prepare($sql);
 $query->execute([$_SESSION["user_id"]]);
 $orders = $query->fetchAll();
 

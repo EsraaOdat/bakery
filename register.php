@@ -1,4 +1,5 @@
 <?php
+// CREATE: save a new user
 include "includes/db.php";
 
 $error = "";
@@ -6,16 +7,17 @@ $name = "";
 $email = "";
 $phone = "";
 
-// This part works only after clicking the Register button
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  // 1. Read the form
   $name = trim($_POST["name"]);
   $email = trim($_POST["email"]);
   $phone = trim($_POST["phone"]);
   $password = $_POST["password"];
   $confirm = $_POST["confirm"];
 
-  // Is this email already in the users table?
-  $query = $db->prepare("SELECT * FROM users WHERE email = ?");
+  // 2. Check the form. Is this email already in the users table?
+  $sql = "SELECT * FROM users WHERE email = ?";
+  $query = $db->prepare($sql);
   $query->execute([$email]);
   $user = $query->fetch();
 
@@ -25,12 +27,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $error = "The two passwords are not the same.";
   } elseif ($user) {
     $error = "This email already has an account.";
-  } else {
-    // Hash the password, then save the new user
+  }
+
+  // 3. Save in the database, with a hashed password
+  if ($error == "") {
     $hash = password_hash($password, PASSWORD_DEFAULT);
-    $query = $db->prepare("INSERT INTO users (name, email, phone, password, role) VALUES (?, ?, ?, ?, 'customer')");
+    $sql = "INSERT INTO users (name, email, phone, password, role) VALUES (?, ?, ?, ?, 'customer')";
+    $query = $db->prepare($sql);
     $query->execute([$name, $email, $phone, $hash]);
 
+    // 4. Go to the login page
     header("Location: login.php");
     exit;
   }

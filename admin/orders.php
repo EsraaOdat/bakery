@@ -1,22 +1,11 @@
 <?php
+// READ: show all orders
 include "../includes/db.php";
 include "../includes/admin-check.php";
 
-$statuses = ["Pending", "Confirmed", "Delivered", "Cancelled"];
-
-// This part works only after clicking a Save button
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  // Accept only a status from our list
-  if (in_array($_POST["status"], $statuses)) {
-    $query = $db->prepare("UPDATE orders SET status = ? WHERE id = ?");
-    $query->execute([$_POST["status"], $_POST["id"]]);
-  }
-  header("Location: orders.php");
-  exit;
-}
-
 // Get all orders, newest first
-$query = $db->prepare("SELECT * FROM orders ORDER BY id DESC");
+$sql = "SELECT * FROM orders ORDER BY id DESC";
+$query = $db->prepare($sql);
 $query->execute();
 $orders = $query->fetchAll();
 
@@ -36,14 +25,16 @@ include "../includes/admin-header.php";
           <th>Date</th>
           <th>Total</th>
           <th>Status</th>
+          <th>Edit</th>
         </tr>
         <?php foreach ($orders as $order) { ?>
           <?php
           // Get the products inside this order
-          $query = $db->prepare("SELECT products.name, order_items.quantity
+          $sql = "SELECT products.name, order_items.quantity
                                  FROM order_items
                                  JOIN products ON order_items.product_id = products.id
-                                 WHERE order_items.order_id = ?");
+                                 WHERE order_items.order_id = ?";
+          $query = $db->prepare($sql);
           $query->execute([$order["id"]]);
           $items = $query->fetchAll();
           ?>
@@ -64,17 +55,8 @@ include "../includes/admin-header.php";
             </td>
             <td><?php echo $order["order_date"]; ?></td>
             <td><?php echo $order["total"]; ?> JOD</td>
-            <td>
-              <form action="orders.php" method="post">
-                <input type="hidden" name="id" value="<?php echo $order["id"]; ?>">
-                <select name="status">
-                  <?php foreach ($statuses as $status) { ?>
-                    <option <?php if ($status == $order["status"]) { echo "selected"; } ?>><?php echo $status; ?></option>
-                  <?php } ?>
-                </select>
-                <button class="button" type="submit">Save</button>
-              </form>
-            </td>
+            <td><?php echo htmlspecialchars($order["status"]); ?></td>
+            <td><a class="button" href="order-edit.php?id=<?php echo $order["id"]; ?>">Edit</a></td>
           </tr>
         <?php } ?>
       </table>

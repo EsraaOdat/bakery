@@ -1,9 +1,11 @@
 <?php
+// READ: show all messages
 include "../includes/db.php";
 include "../includes/admin-check.php";
 
 // Get all messages, newest first
-$query = $db->prepare("SELECT * FROM messages ORDER BY id DESC");
+$sql = "SELECT * FROM messages ORDER BY id DESC";
+$query = $db->prepare($sql);
 $query->execute();
 $messages = $query->fetchAll();
 

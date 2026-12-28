@@ -1,8 +1,10 @@
 <?php
+// READ: show 4 products on the home page
 include "includes/db.php";
 
 // Get 4 products to show on the home page
-$query = $db->prepare("SELECT * FROM products LIMIT 4");
+$sql = "SELECT * FROM products LIMIT 4";
+$query = $db->prepare($sql);
 $query->execute();
 $products = $query->fetchAll();
 

@@ -7,8 +7,7 @@
   <p class="price"><?php echo $product["price"]; ?> JOD</p>
 
   <?php if ($product["stock"] > 0) { ?>
-    <form action="cart.php" method="post">
-      <input type="hidden" name="action" value="add">
+    <form action="cart-add.php" method="post">
       <input type="hidden" name="id" value="<?php echo $product["id"]; ?>">
       <input type="hidden" name="quantity" value="1">
       <button class="button" type="submit">Add to Cart</button>

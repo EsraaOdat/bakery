@@ -1,22 +1,33 @@
 <?php
+// READ: show the products, with search and category
 include "includes/db.php";
 
 // Read the search and the category from the URL
 // Example: products.php?search=bread&category=1
-$search = $_GET["search"] ?? "";
-$category = $_GET["category"] ?? "";
+$search = "";
+$category = "";
+
+if (isset($_GET["search"])) {
+  $search = $_GET["search"];
+}
+if (isset($_GET["category"])) {
+  $category = $_GET["category"];
+}
 
 // Get the categories for the select list
-$query = $db->prepare("SELECT * FROM categories");
+$sql = "SELECT * FROM categories";
+$query = $db->prepare($sql);
 $query->execute();
 $categories = $query->fetchAll();
 
 // Get the products. The ? is replaced by the value in execute()
 if ($category == "") {
-  $query = $db->prepare("SELECT * FROM products WHERE name LIKE ?");
+  $sql = "SELECT * FROM products WHERE name LIKE ?";
+  $query = $db->prepare($sql);
   $query->execute(["%$search%"]);
 } else {
-  $query = $db->prepare("SELECT * FROM products WHERE name LIKE ? AND category_id = ?");
+  $sql = "SELECT * FROM products WHERE name LIKE ? AND category_id = ?";
+  $query = $db->prepare($sql);
   $query->execute(["%$search%", $category]);
 }
 $products = $query->fetchAll();
