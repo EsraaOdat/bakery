@@ -119,7 +119,91 @@ minishop/
 
 ---
 
-## 5. CRUD: كله بنفس الأسلوب
+## 5. كيف بيشتغل الموقع؟
+
+### الفكرة العامة
+
+الموقع زي مطعم:
+
+| بالمطعم | بالموقع |
+|---|---|
+| الزبون | المتصفح |
+| الجرسون | PHP |
+| المخزن | قاعدة البيانات MySQL |
+| شكل الطبق | HTML وCSS |
+
+المتصفح بيطلب صفحة، والـPHP بيجيب البيانات من MySQL، وبيرجّعها صفحة HTML جاهزة.
+
+### كيف بتنعرض المنتجات؟ (`products.php`)
+
+هاد شكل مبسّط. بالملف الحقيقي في كمان بحث وفلتر.
+
+</div>
+
+```php
+include "includes/db.php";               // connect to the database
+
+$sql = "SELECT * FROM products";         // write the SQL
+$query = $db->prepare($sql);             // prepare it
+$query->execute();                       // run it
+$products = $query->fetchAll();          // get the result
+
+foreach ($products as $product) {        // for every product
+  include "includes/product-card.php";   // show one card
+}
+```
+
+<div dir="rtl">
+
+### كيف بينضاف منتج؟ (`admin/product-add.php`)
+
+الأدمن بيعبّي الفورم وبيضغط Save، وبعدها:
+
+1. **اقرأ:** `$name = $_POST["name"];`
+2. **افحص:** إذا الاسم فاضي، اعرض رسالة خطأ.
+3. **احفظ:** `INSERT INTO products ...`
+4. **ارجع:** `header("Location: products.php");`
+
+الاسم داخل `$_POST["name"]` هو نفسه المكتوب بالفورم: `<input name="name">`.
+
+### الفرق بين `$_GET` و`$_POST` و`$_SESSION`
+
+| الكود | من وين بييجي؟ | مثال |
+|---|---|---|
+| `$_GET` | من الرابط | `product.php?id=5` |
+| `$_POST` | من فورم انبعت | التسجيل وإضافة منتج |
+| `$_SESSION` | ذاكرة الموقع للمستخدم | مين داخل، وشو بالسلة |
+
+### كيف بيشتغل الدخول؟ (`login.php`)
+
+1. بندوّر على المستخدم بالإيميل.
+2. `password_verify` بتتأكد من كلمة السر.
+3. إذا صح، بنحفظ رقمه واسمه ونوعه بالـ `$_SESSION`.
+4. باقي الصفحات بتقرأ الـ `$_SESSION` وبتعرف مين هو.
+
+### رحلة الطلب كاملة
+
+1. **Add to Cart:** ملف `cart-add.php` بيحط المنتج بالسلة.
+2. **السلة:** صفحة `cart.php` بتعرض المنتجات والمجموع.
+3. **Checkout:** صفحة `checkout.php` بتتأكد إن الزبون مسجّل دخول، وبيكتب عنوانه.
+4. **Place order:** الطلب بينحفظ بـ `orders`، ومنتجاته بـ `order_items`، والمخزون بينقص.
+5. **طلباتي:** صفحة `my-orders.php` بتعرض رقم الطلب وحالته.
+6. **الأدمن:** بيغيّر الحالة من `admin/order-edit.php`، والزبون بيشوف التغيير.
+
+### ترتيب قراءة الكود
+
+1. `includes/db.php`
+2. `product.php`
+3. `admin/product-add.php`
+4. `admin/product-edit.php`
+5. `admin/product-delete.php`
+6. `login.php`
+7. `cart-add.php`
+8. `checkout.php`
+
+---
+
+## 6. CRUD: كله بنفس الأسلوب
 
 CRUD يعني أربع عمليات، وكل عملية إلها ملف:
 
@@ -157,7 +241,7 @@ $query->execute([$id]);                        // 3. run it, $id replaces the ?
 
 ---
 
-## 6. الحماية
+## 7. الحماية
 
 | الخطر | الحل بالمشروع |
 |---|---|
@@ -169,7 +253,7 @@ $query->execute([$id]);                        // 3. run it, $id replaces the ?
 
 ---
 
-## 7. لسا مش مضاف
+## 8. لسا مش مضاف
 
 - JavaScript وjQuery وAJAX
 - Bootstrap
