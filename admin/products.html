@@ -4,19 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Products | Sanabel Bakery</title>
-  <link rel="icon" href="../images/logo.svg">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <!-- Header -->
   <header id="site-header">
-    <a class="logo" href="products.html">
-      <img src="../images/logo.svg" alt="" width="44" height="44">
-      Sanabel Admin
-    </a>
-    <nav id="main-nav">
-      <a href="products.html" class="active">Products</a>
+    <img src="../images/logo.svg" alt="Logo" width="50">
+    <span class="logo">Sanabel Admin</span>
+    <nav>
+      <a href="products.html">Products</a>
       <a href="orders.html">Orders</a>
       <a href="messages.html">Messages</a>
       <a href="../index.html">Logout</a>
@@ -137,7 +134,7 @@
     </div>
 
     <h2>Add or edit a product</h2>
-    <form class="form" id="product-form" action="products.html">
+    <form id="product-form" action="products.html">
       <label for="name">Name</label>
       <input type="text" id="name">
 
@@ -157,6 +154,7 @@
       <label for="image">Image</label>
       <input type="file" id="image">
 
+      <br>
       <button class="button" type="submit">Save</button>
     </form>
   </main>

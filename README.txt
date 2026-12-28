@@ -17,7 +17,7 @@ Open the "Admin area" link in the footer. There is no login yet.
 FILES
 *.html          storefront pages
 admin/          admin pages: products, orders, messages
-css/style.css   all the styles
+css/style.css   all the styles (one file)
 images/         photos (sources are in images/credits.txt)
 
 NOTES

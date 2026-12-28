@@ -4,20 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products | Sanabel Bakery</title>
-  <link rel="icon" href="images/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- Header -->
   <header id="site-header">
-    <a class="logo" href="index.html">
-      <img src="images/logo.svg" alt="" width="44" height="44">
-      Sanabel Bakery
-    </a>
-    <nav id="main-nav">
+    <img src="images/logo.svg" alt="Logo" width="50">
+    <span class="logo">Sanabel Bakery</span>
+    <nav>
       <a href="index.html">Home</a>
-      <a href="products.html" class="active">Products</a>
+      <a href="products.html">Products</a>
       <a href="contact.html">Contact Us</a>
       <a href="my-orders.html">My Orders</a>
       <a href="cart.html">Cart</a>
@@ -29,14 +26,15 @@
   <main>
     <h1>Our products</h1>
 
-    <form class="search" action="products.html">
+    <form action="products.html">
       <label for="search">Search by name</label>
       <input type="search" id="search" placeholder="Example: bread">
+      <br>
       <button class="button" type="submit">Search</button>
     </form>
 
     <!-- These links go to the sections below -->
-    <p class="categories">
+    <p>
       <a href="#bread">Bread</a>
       <a href="#cakes">Cakes</a>
       <a href="#pastries">Pastries &amp; Cookies</a>
@@ -97,7 +95,7 @@
           <a href="product.html"><img src="images/pecan-pie.jpg" alt="Pecan Pie"></a>
           <h3>Pecan Pie</h3>
           <p class="price">8.50 JOD</p>
-          <p class="out-of-stock">Out of stock</p>
+          <p>Out of stock</p>
         </article>
       </div>
     </section>
@@ -135,22 +133,9 @@
 
   <!-- Footer -->
   <footer id="site-footer">
-    <div>
-      <h2>Sanabel Bakery</h2>
-      <p>Fresh bread, cakes and pastries every day.</p>
-      <p><a href="admin/products.html">Admin area</a></p>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <p>Main Street, Amman, Jordan</p>
-      <p>0700000000</p>
-      <p>info@sanabel.example</p>
-    </div>
-    <div>
-      <h2>Opening hours</h2>
-      <p>Saturday - Thursday: 7:00 - 21:00</p>
-      <p>Friday: 14:00 - 21:00</p>
-    </div>
+    <p>Main Street, Amman, Jordan</p>
+    <p>Phone: 0700000000 - Email: info@sanabel.example</p>
+    <p><a href="admin/products.html">Admin area</a></p>
   </footer>
 
 </body>

@@ -4,21 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | Sanabel Bakery</title>
-  <link rel="icon" href="images/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- Header -->
   <header id="site-header">
-    <a class="logo" href="index.html">
-      <img src="images/logo.svg" alt="" width="44" height="44">
-      Sanabel Bakery
-    </a>
-    <nav id="main-nav">
+    <img src="images/logo.svg" alt="Logo" width="50">
+    <span class="logo">Sanabel Bakery</span>
+    <nav>
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
-      <a href="contact.html" class="active">Contact Us</a>
+      <a href="contact.html">Contact Us</a>
       <a href="my-orders.html">My Orders</a>
       <a href="cart.html">Cart</a>
       <a href="login.html">Login</a>
@@ -28,49 +25,30 @@
   <!-- Page content -->
   <main>
     <h1>Contact us</h1>
-    <div class="two-columns">
-      <form class="form" action="contact.html">
-        <label for="name">Full name</label>
-        <input type="text" id="name">
+    <form action="contact.html">
+      <label for="name">Full name</label>
+      <input type="text" id="name">
 
-        <label for="email">Email</label>
-        <input type="email" id="email">
+      <label for="email">Email</label>
+      <input type="email" id="email">
 
-        <label for="message">Message</label>
-        <textarea id="message" rows="4"></textarea>
+      <label for="message">Message</label>
+      <textarea id="message" rows="4"></textarea>
 
-        <button class="button" type="submit">Send message</button>
-      </form>
+      <br>
+      <button class="button" type="submit">Send message</button>
+    </form>
 
-      <section>
-        <h2>Visit the bakery</h2>
-        <address>
-          Sanabel Bakery<br>
-          Main Street, Amman, Jordan<br>
-          Phone: 0700000000
-        </address>
-      </section>
-    </div>
+    <h2>Visit the bakery</h2>
+    <p>Main Street, Amman, Jordan</p>
+    <p>Phone: 0700000000</p>
   </main>
 
   <!-- Footer -->
   <footer id="site-footer">
-    <div>
-      <h2>Sanabel Bakery</h2>
-      <p>Fresh bread, cakes and pastries every day.</p>
-      <p><a href="admin/products.html">Admin area</a></p>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <p>Main Street, Amman, Jordan</p>
-      <p>0700000000</p>
-      <p>info@sanabel.example</p>
-    </div>
-    <div>
-      <h2>Opening hours</h2>
-      <p>Saturday - Thursday: 7:00 - 21:00</p>
-      <p>Friday: 14:00 - 21:00</p>
-    </div>
+    <p>Main Street, Amman, Jordan</p>
+    <p>Phone: 0700000000 - Email: info@sanabel.example</p>
+    <p><a href="admin/products.html">Admin area</a></p>
   </footer>
 
 </body>
